@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Dawrah API Report</title>
+<style>
+  :root{
+    --bg:#0b1021; --panel:#121939; --soft:#1a2152; --text:#e9ecff; --muted:#a9b0d9;
+    --ok:#1cc88a; --warn:#f6c23e; --err:#e74a3b; --chip:#2b3366; --code:#0c0f23;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b1021,#0d1330);color:var(--text);font:14px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  header{padding:28px 28px 10px;background:radial-gradient(1200px 600px at -10% -20%,#1c2b8f20,transparent 60%);} 
+  h1{margin:0 0 6px;font-weight:700;letter-spacing:.3px}
+  .meta{display:flex;gap:14px;color:var(--muted);flex-wrap:wrap}
+  .meta .chip{background:var(--chip);padding:6px 10px;border-radius:999px;border:1px solid #3a4176}
+  .sum{display:flex;gap:12px;margin:14px 0 6px}
+  .sum .card{background:var(--panel);border:1px solid #2a3166;padding:10px 12px;border-radius:12px;display:flex;align-items:center;gap:10px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.err{background:var(--err)}
+
+  main{padding:18px 24px 28px}
+  .folder{margin-bottom:18px;border:1px solid #2a3166;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--panel),var(--soft))}
+  .folder>summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between}
+  .folder>summary::-webkit-details-marker{display:none}
+  .folder .counts{color:var(--muted);font-weight:500}
+  .badge{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid #3a4176;background:#202857;color:#cfd5ff}
+  .badge.ok{border-color:#1e6854;background:#123c31;color:#b9ffe5}
+  .badge.warn{border-color:#8a6d1f;background:#3a300e;color:#ffe9a3}
+  .badge.error{border-color:#8f2525;background:#3b1212;color:#ffb8b0}
+  .list{padding:8px 10px 14px}
+  .card{border:1px solid #2a3166;background:#0f1533;border-radius:12px;padding:12px;margin:10px 0}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .row .title{font-weight:600}
+  code.url{color:#a6e1ff}
+  pre.json{background:var(--code);border:1px solid #2a3166;border-radius:10px;padding:10px;overflow:auto;max-height:320px;font:12px/1.45 Consolas,Monaco,monospace;color:#cfe3ff}
+  footer{color:#7f89c7;text-align:center;padding:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>API Quality Report</h1>
+  <div class="meta">
+    <div class="chip">Generated: 2025-11-10T18:35:05.340Z</div>
+    <div class="chip">Requests: 54</div>
+    <div class="chip">Bearer: 20|zC8...</div>
+  </div>
+  <div class="sum">
+    <div class="card"><span class="dot ok"></span><div><div><strong>19</strong> Success</div><small class="muted">2xx</small></div></div>
+    <div class="card"><span class="dot warn"></span><div><div><strong>30</strong> Client issues</div><small>4xx</small></div></div>
+    <div class="card"><span class="dot err"></span><div><div><strong>5</strong> Server errors</div><small>5xx</small></div></div>
+  </div>
+</header>
+<main>
+  <details class="folder" open>
+      <summary>
+        <span>root</span>
+        <span class="counts">
+          <span class="badge ok">19 OK</span>
+          <span class="badge warn">30 4xx</span>
+          <span class="badge error">5 5xx</span>
+          <span class="badge">54 Total</span>
+        </span>
+      </summary>
+      <div class="list">
+        <div class="card">
+            <div class="row">
+              <span class="title">Login</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/login/student</code>
+            </div>
+            <pre class="json">{
+  "status": 1,
+  "message": "Login successful",
+  "data": {
+    "user": {
+      "id": 221,
+      "name": "ahmed farghly",
+      "username": "ahmedgits2001",
+      "email": "ahmedgits2002@gmail.com",
+      "job": null,
+      "mobile": "01228242017",
+      "role_id": 7,
+      "country_id": null,
+      "city_id": null,
+      "facebook_url": null,
+      "linkedin_url": null,
+      "instagram_url": null,
+      "profile_photo_url": "https://dawrah.remah.tech/storage/http://localhost:8000/assets/logo/profile.png",
+      "email_verified_at": "2025-11-10T18:29:54.000000Z",
+      "last_seen": null,
+      "is_online": false,
+      "created_at": "2025-11-10T17:41:48.000000Z",
+      "updated_at": "2025-11-10T18:29:54.000000Z",
+      "deleted_at": null
+    },
+    "token": "20|zC8PX6aXhiw07CeEXmsSkkkennNplj89y1DKGbVpb5057eea",
+    "token_type": "Bearer"
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">student attendance</span>
+              <span class="badge badge warn">404 Not Found</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/attendance/lessons/9/lectures/1</code>
+            </div>
+            <pre class="json">{
+  "message": "No attendance records found for this lecture."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">attendance details</span>
+              <span class="badge badge warn">404 Not Found</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/attendance/1</code>
+            </div>
+            <pre class="json">{
+  "message": "Attendance record not found."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">record attendance</span>
+              <span class="badge badge error">500 Internal Server Error</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/attendance/lectures/1</code>
+            </div>
+            
+          </div><div class="card">
+            <div class="row">
+              <span class="title">student Attendance</span>
+              <span class="badge badge error">500 Internal Server Error</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/attendance/student/me</code>
+            </div>
+            
+          </div><div class="card">
+            <div class="row">
+              <span class="title">header banners</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/banners/header-banner</code>
+            </div>
+            <pre class="json">{
+  "data": [],
+  "links": {
+    "first": "https://dawrah.remah.tech/api/en/v1/banners/header-banner?page=1",
+    "last": "https://dawrah.remah.tech/api/en/v1/banners/header-banner?page=1",
+    "prev": null,
+    "next": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": null,
+    "last_page": 1,
+    "links": [
+      {
+        "url": null,
+        "label": "&amp;laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/banners/header-banner?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": null,
+        "label": "Next &amp;raquo;",
+        "active": false
+      }
+    ],
+    "path": "https://dawrah.remah.tech/api/en/v1/banners/header-banner",
+    "per_page": 15,
+    "to": null,
+    "total": 0
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">section banners</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/banners/section-banner</code>
+            </div>
+            <pre class="json">{
+  "data": [],
+  "links": {
+    "first": "https://dawrah.remah.tech/api/en/v1/banners/section-banner?page=1",
+    "last": "https://dawrah.remah.tech/api/en/v1/banners/section-banner?page=1",
+    "prev": null,
+    "next": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": null,
+    "last_page": 1,
+    "links": [
+      {
+        "url": null,
+        "label": "&amp;laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/banners/section-banner?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": null,
+        "label": "Next &amp;raquo;",
+        "active": false
+      }
+    ],
+    "path": "https://dawrah.remah.tech/api/en/v1/banners/section-banner",
+    "per_page": 15,
+    "to": null,
+    "total": 0
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">add</span>
+              <span class="badge badge warn">405 Method Not Allowed</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/suggestions</code>
+            </div>
+            <pre class="json">{
+  "status": 0,
+  "message": "Access denied",
+  "error": "The POST method is not supported for route api/en/v1/suggestions. Supported methods: GET, HEAD."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">index and search</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/suggestions</code>
+            </div>
+            <pre class="json">{
+  "data": [],
+  "links": {
+    "self": "https://dawrah.remah.tech/api/en/v1/suggestions"
+  },
+  "meta": {
+    "total": 0,
+    "count": 0,
+    "per_page": 15,
+    "current_page": 1,
+    "total_pages": 1
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">countries</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/countries</code>
+            </div>
+            <pre class="json">{
+  "data": [
+    {
+      "id": 1,
+      "name": "Saudi Arabia",
+      "slug": "SA",
+      "iso3": "SAU",
+      "created_at": "2025-11-10 20:37:38",
+      "updated_at": "2025-11-10 20:37:38",
+      "deleted_at": null
+    },
+    {
+      "id": 2,
+      "name": "United Arab Emirates",
+      "slug": "AE",
+      "iso3": "ARE",
+      "created_at": "2025-11-10 20:37:38",
+      "updated_at": "2025-11-10 20:37:38",
+      "deleted_at": null
+    },
+    {
+      "id": 3,
+      "name": "Kuwait",
+      "slug": "KW",
+      "iso3": "KWT",
+      "created_at": "2025-11-10 20:37:38",
+      "updated_at": "2025-11-10 20:37:38",
+      "deleted_at": null
+    },
+    {
+      "id": 4,
+      "name": "Qatar",
+      "slug": "QA",
+      "iso3": "QAT",
+      "created_at": "2025-11-10 20:37:38",
+      "updated_at": "2025-11-10 20:37:38",
+      "deleted_at": null
+    },
+    {
+      "id": 5,
+      "name": "Bahrain",
+      "slug": "BH",
+      "iso3": "BHR",
+      "created_at": "2025-11-10 20:37:38",
+      "updated_at": "2025-11-10 20:37:38",
+      "deleted_at": null
+    },
+    {
+      "id": 6,
+      "name": "Oman",
+      "slug": "OM",
+      "iso3": "OMN",
+      "created_at": "2025-11-10 20:37:38",
+      "updated_at": "2025-11-10 20:37:38",
+      "deleted_at": null
+    }
+  ],
+  "status": 1
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">country citiies</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/country/city?country_id=3</code>
+            </div>
+            <pre class="json">{
+  "data": [
+    {
+      "id": 17,
+      "name": "Kuwait",
+      "slug": "KUWAIT",
+      "country_id": 3,
+      "created_at": "2025-11-10T17:37:38.000000Z",
+      "updated_at": "2025-11-10T17:37:38.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 18,
+      "name": "Al Ahmadi",
+      "slug": "AL_AHMADI",
+      "country_id": 3,
+      "created_at": "2025-11-10T17:37:38.000000Z",
+      "updated_at": "2025-11-10T17:37:38.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 19,
+      "name": "Al Jahra",
+      "slug": "AL_JAHRA",
+      "country_id": 3,
+      "created_at": "2025-11-10T17:37:38.000000Z",
+      "updated_at": "2025-11-10T17:37:38.000000Z",
+      "deleted_at": null
+    }
+  ],
+  "status": 1
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">courses and search</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/lessons</code>
+            </div>
+            <pre class="json">{
+  "data": [
+    {
+      "id": 1,
+      "uuid": "3ef7c6e9-a7e0-4de4-b9b6-65b53100a0c1",
+      "grade_id": "728",
+      "section_id": "6",
+      "title": "Consequatur vel est nobis quia totam.",
+      "description": "Eveniet reiciendis doloremque sint qui vitae. Reprehenderit officiis illum nihil itaque reiciendis. Vel enim nihil aut quaerat dolores voluptas. Delectus libero rerum reprehenderit accusamus.\n\nVelit et rem ut excepturi. Minus rem sed quaerat itaque accusamus placeat. Aliquam et autem ut itaque laborum.",
+      "price": 30.61,
+      "currency": "SAR",
+      "type": "عن بعد",
+      "duration": 145,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-1.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-27",
+        "end_date": "2025-11-22",
+        "start_time": "20:01:21",
+        "end_time": "08:55:08",
+        "total_days": 8
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": null,
+        "host_url": null,
+        "is_zoom_created": true
+      },
+      "status": "pending",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 7
+      },
+      "instructor_id": 101,
+      "materials": [],
+      "created_at": "2025-05-14T15:31:45.000000Z",
+      "updated_at": "2025-06-12T19:35:58.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": "other",
+      "what_will_you_learn": "Enim non vero molestiae. Suscipit nihil expedita harum laboriosam. Dicta qui sunt aut soluta delectus et ratione. Nesciunt optio quae optio tempore voluptas est.\n\nUt aut excepturi iusto libero atque nihil. Molestiae delectus consequatur incidunt voluptatem voluptatem. Nesciunt fugiat consequatur unde doloribus dignissimos. Dicta omnis rerum consequatur quia necessitatibus ea.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 2,
+      "uuid": "867b8ddf-eeba-42c6-b4b0-6294fa08d2f7",
+      "grade_id": "9",
+      "section_id": "3",
+      "title": "Sint earum rem omnis asperiores.",
+      "description": "Quia optio architecto minus asperiores hic quia et facere. Consequuntur voluptate cum atque qui. Laudantium et animi at iste quidem ipsa. Veritatis nemo ea voluptatem id qui cumque. Illo ipsam minus nostrum quod.\n\nQui ea optio pariatur praesentium numquam officia. Ut quis voluptatem provident animi. Dolorem aliquam veniam ut consequatur recusandae. Est mollitia ut voluptatibus laudantium iure.",
+      "price": 351.2,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 157,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-4.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-11-04",
+        "end_date": "2025-11-26",
+        "start_time": "11:46:26",
+        "end_time": "09:40:13",
+        "total_days": 28
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": null,
+        "host_url": null,
+        "is_zoom_created": false
+      },
+      "status": "pending",
+      "progress": {
+        "has_started": true,
+        "has_ended": false,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 17
+      },
+      "instructor_id": 102,
+      "materials": [],
+      "created_at": "2025-09-20T15:26:30.000000Z",
+      "updated_at": "2025-10-26T15:06:27.000000Z",
+      "deleted_at": null,
+      "level": "Intermediate",
+      "lesson_rate": null,
+      "language": null,
+      "what_will_you_learn": null,
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 2,
+        "attendance_count": null,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 3,
+      "uuid": "1f4cd730-d11f-4a84-a69f-e6c526e4e6f8",
+      "grade_id": "612",
+      "section_id": "2",
+      "title": "Sit perferendis tempora eligendi.",
+      "description": null,
+      "price": 609.83,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 152,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-4.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-22",
+        "end_date": "2025-11-10",
+        "start_time": "07:11:30",
+        "end_time": "19:46:46",
+        "total_days": 85
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": "http://www.bosco.biz/laudantium-dolorum-id-nisi-quas-aut-rem",
+        "host_url": null,
+        "is_zoom_created": false
+      },
+      "status": "pending",
+      "progress": {
+        "has_started": false,
+        "has_ended": true,
+        "is_published": false
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 15
+      },
+      "instructor_id": 103,
+      "materials": [],
+      "created_at": "2025-08-10T14:56:11.000000Z",
+      "updated_at": "2025-10-18T22:10:01.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": null,
+      "what_will_you_learn": "Temporibus recusandae maxime ut possimus. Ea qui quia repellat aspernatur et eos. Quae cum occaecati error id.\n\nConsectetur fugiat illum enim ea. Incidunt odio eveniet nihil. Modi officiis rerum quaerat corporis voluptates officiis est itaque.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 4,
+      "uuid": "a8811ef4-5288-48c1-8960-b100b26ef80f",
+      "grade_id": "882",
+      "section_id": "6",
+      "title": "Ipsam enim recusandae assumenda omnis dolorem.",
+      "description": null,
+      "price": 628.06,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 43,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-4.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-26",
+        "end_date": "2025-11-02",
+        "start_time": "03:51:09",
+        "end_time": "07:04:37",
+        "total_days": 114
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": null,
+        "host_url": null,
+        "is_zoom_created": true
+      },
+      "status": "active",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": false
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 6
+      },
+      "instructor_id": 104,
+      "materials": [],
+      "created_at": "2025-01-17T05:40:34.000000Z",
+      "updated_at": "2025-02-07T12:51:18.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": "other",
+      "what_will_you_learn": null,
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 1,
+        "attendance_count": null,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 5,
+      "uuid": "30168623-55f5-412b-aa22-8bb059bddc67",
+      "grade_id": "745",
+      "section_id": "6",
+      "title": "Magni ut magnam commodi impedit.",
+      "description": "Totam voluptatum nam accusamus non est. Modi quis dignissimos nostrum provident temporibus impedit. Vitae voluptas et sint similique et excepturi dolorem voluptatem.\n\nEa cumque exercitationem tempore hic nostrum aut. Cum molestiae consequatur totam magni quia deleniti quibusdam. Amet debitis non ut corrupti blanditiis accusantium.",
+      "price": 697.18,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 162,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-2.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-11-08",
+        "end_date": "2025-12-05",
+        "start_time": "22:19:13",
+        "end_time": "17:09:07",
+        "total_days": 205
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": null,
+        "host_url": "http://steuber.info/",
+        "is_zoom_created": false
+      },
+      "status": "active",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": false
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 5
+      },
+      "instructor_id": 105,
+      "materials": [],
+      "created_at": "2025-09-19T10:40:34.000000Z",
+      "updated_at": "2025-10-30T04:25:50.000000Z",
+      "deleted_at": null,
+      "level": "Advanced",
+      "lesson_rate": null,
+      "language": "english",
+      "what_will_you_learn": "Provident a enim nobis nihil et. Sint impedit temporibus sint nostrum dolor corporis magnam modi. Earum mollitia molestiae libero placeat.\n\nEnim corrupti dignissimos amet earum qui. Debitis sunt ipsum qui excepturi et explicabo quo. Perspiciatis ipsa fugit illo quis tempora qui. Nemo numquam quas quo non.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 6,
+      "uuid": "f5f85641-f117-4a14-943d-f7c9e85de92f",
+      "grade_id": "607",
+      "section_id": "7",
+      "title": "Dolorem architecto officiis nam doloribus qui.",
+      "description": "Quis quasi ratione commodi fugit laborum sunt itaque hic. Totam reprehenderit ut adipisci alias. Mollitia et est modi quod quae dolore. Fugiat voluptas omnis sequi accusamus magni ducimus.\n\nProvident in laudantium quia ex deserunt ut. Et omnis quae omnis quae architecto enim alias laborum. Laborum doloremque quis consequuntur.",
+      "price": 926.92,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 111,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-2.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-11-03",
+        "end_date": "2025-11-27",
+        "start_time": "17:31:16",
+        "end_time": "03:56:58",
+        "total_days": 120
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": null,
+        "host_url": "https://www.rohan.com/sint-doloremque-voluptate-eveniet-quibusdam-nemo",
+        "is_zoom_created": false
+      },
+      "status": "pending",
+      "progress": {
+        "has_started": true,
+        "has_ended": false,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 17
+      },
+      "instructor_id": 106,
+      "materials": [],
+      "created_at": "2025-10-08T03:23:37.000000Z",
+      "updated_at": "2025-11-02T08:02:57.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": null,
+      "what_will_you_learn": "In excepturi distinctio autem enim. Laudantium id sed dolore non assumenda ullam. Cum eveniet reprehenderit sapiente officia corrupti esse id. Ut ratione numquam quis dolor sit consequuntur quod corporis.\n\nEt voluptas rerum est at sit in aut. Qui alias praesentium quidem et a perspiciatis. Excepturi eos repellat voluptatum hic rerum ut.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 2,
+        "attendance_count": null,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 7,
+      "uuid": "df9edce4-458d-4886-b124-61d81b110e36",
+      "grade_id": "126",
+      "section_id": "3",
+      "title": "Sit velit omnis illo.",
+      "description": "Voluptate unde ut est corporis dicta commodi consectetur. Laudantium magni autem eum. Voluptas in illo ut nesciunt.\n\nConsequatur ipsa quos nostrum ut. Ratione consequatur temporibus esse magnam est dolor. Placeat nesciunt nobis id magnam est. Voluptatem expedita nemo culpa doloribus. Eos fuga non consequuntur exercitationem sequi commodi id quas.",
+      "price": 669.96,
+      "currency": "SAR",
+      "type": "عن بعد",
+      "duration": 106,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-2.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-16",
+        "end_date": "2025-11-07",
+        "start_time": "03:43:33",
+        "end_time": "11:29:00",
+        "total_days": 162
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": "http://wehner.org/eos-ad-consequatur-eaque-quo.html",
+        "host_url": null,
+        "is_zoom_created": true
+      },
+      "status": "active",
+      "progress": {
+        "has_started": true,
+        "has_ended": false,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 2
+      },
+      "instructor_id": 107,
+      "materials": [],
+      "created_at": "2025-01-18T12:40:50.000000Z",
+      "updated_at": "2025-09-30T10:42:56.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": "french",
+      "what_will_you_learn": "Odio excepturi sed repellat ducimus. Voluptates corporis enim aspernatur commodi eos est et. At laboriosam sunt impedit eaque corrupti ducimus sit.\n\nEum pariatur et ut excepturi laudantium commodi quaerat. Distinctio voluptates est aut quas repudiandae. Accusantium molestias dolorem dicta recusandae reprehenderit modi.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 8,
+      "uuid": "bb7c695b-1ec3-4156-999b-29277d08bd5f",
+      "grade_id": "103",
+      "section_id": "3",
+      "title": "Voluptatibus saepe debitis corrupti.",
+      "description": "Est suscipit odit nihil autem amet libero. Exercitationem itaque ut temporibus.\n\nEt maxime numquam vero. Rerum totam ut non dolorum nemo laborum explicabo maxime. Asperiores voluptatem quia consequatur dolorem ea omnis. Et dolorem repellendus beatae assumenda sit esse rerum.",
+      "price": 546.42,
+      "currency": "SAR",
+      "type": "عن بعد",
+      "duration": 138,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-4.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-12",
+        "end_date": "2025-10-26",
+        "start_time": "22:19:22",
+        "end_time": "18:43:44",
+        "total_days": 86
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": "https://www.cole.com/rerum-quia-commodi-ut-ut-natus-iusto-autem",
+        "host_url": null,
+        "is_zoom_created": true
+      },
+      "status": "cancelled",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 7
+      },
+      "instructor_id": 108,
+      "materials": [],
+      "created_at": "2025-10-06T05:38:24.000000Z",
+      "updated_at": "2025-11-02T23:59:21.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": "french",
+      "what_will_you_learn": null,
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 9,
+      "uuid": "260f1f05-3585-42a2-a1e8-2a05e25e7426",
+      "grade_id": "875",
+      "section_id": "3",
+      "title": "Aut quidem exercitationem magni.",
+      "description": "Est nihil eius eos ea vel. Doloribus ea totam tenetur. Aut recusandae velit in quasi assumenda tempore vel. Labore dolorum qui omnis perspiciatis libero laborum ipsa.\n\nIllum minus laboriosam animi laboriosam et aut aut. Quaerat labore provident quaerat provident. Beatae perspiciatis esse reprehenderit fugit. Adipisci nemo dolore error voluptas consequatur.",
+      "price": 768.74,
+      "currency": "SAR",
+      "type": "عن بعد",
+      "duration": 69,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-1.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-11-02",
+        "end_date": "2025-11-23",
+        "start_time": "14:17:33",
+        "end_time": "11:53:36",
+        "total_days": 70
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": "http://www.hills.com/",
+        "host_url": "http://www.kohler.com/rerum-excepturi-repellendus-consequatur-et.html",
+        "is_zoom_created": false
+      },
+      "status": "pending",
+      "progress": {
+        "has_started": false,
+        "has_ended": true,
+        "is_published": false
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 16
+      },
+      "instructor_id": 109,
+      "materials": [],
+      "created_at": "2025-04-06T04:51:31.000000Z",
+      "updated_at": "2025-09-17T18:42:03.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": "arabic",
+      "what_will_you_learn": "Sint amet autem similique vero. Facere nihil aut nihil quibusdam consectetur fugit consequatur. Laborum veniam ullam fugiat accusamus deleniti.\n\nAnimi deserunt eius aspernatur culpa voluptatem ea enim. Dolorem qui incidunt eum accusamus. Aut reiciendis aut vel sed corrupti adipisci. Impedit qui laudantium doloribus quo et dolorem accusamus.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 1,
+        "attendance_count": null,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 10,
+      "uuid": "51b3d790-02c9-4577-9208-d6979027993d",
+      "grade_id": "497",
+      "section_id": "5",
+      "title": "Aliquid veritatis nihil quis libero.",
+      "description": null,
+      "price": 458.03,
+      "currency": "SAR",
+      "type": "عن بعد",
+      "duration": 92,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-2.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-11",
+        "end_date": "2025-11-02",
+        "start_time": "01:05:35",
+        "end_time": "04:17:55",
+        "total_days": 115
+      },
+      "zoom": {
+        "meeting_id": "4184903124850",
+        "join_url": null,
+        "host_url": null,
+        "is_zoom_created": false
+      },
+      "status": "cancelled",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 14
+      },
+      "instructor_id": 110,
+      "materials": [],
+      "created_at": "2025-08-20T23:04:51.000000Z",
+      "updated_at": "2025-09-09T17:37:35.000000Z",
+      "deleted_at": null,
+      "level": "Intermediate",
+      "lesson_rate": null,
+      "language": "french",
+      "what_will_you_learn": null,
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 2,
+        "attendance_count": null,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 11,
+      "uuid": "0ac2820b-f09f-4238-9cc1-32e5c0103b29",
+      "grade_id": "625",
+      "section_id": "4",
+      "title": "Ut est qui distinctio accusamus.",
+      "description": "Ut voluptatem animi adipisci. Optio velit saepe vel et eligendi ipsa voluptas qui. Enim ipsam ipsa error reprehenderit enim. Eligendi accusantium blanditiis alias debitis.\n\nFugit reiciendis voluptatem rerum beatae. Aut aut blanditiis dolorem aut et optio eveniet.",
+      "price": 865.04,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 70,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-3.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-31",
+        "end_date": "2025-11-27",
+        "start_time": "12:55:35",
+        "end_time": "10:01:03",
+        "total_days": 233
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": "http://goodwin.net/optio-animi-molestiae-tempora",
+        "host_url": null,
+        "is_zoom_created": false
+      },
+      "status": "active",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": false
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 7
+      },
+      "instructor_id": 111,
+      "materials": [],
+      "created_at": "2025-03-20T20:08:36.000000Z",
+      "updated_at": "2025-10-05T16:00:19.000000Z",
+      "deleted_at": null,
+      "level": "Intermediate",
+      "lesson_rate": null,
+      "language": "arabic",
+      "what_will_you_learn": "Et eaque consequatur et quasi voluptatem aut. Culpa veniam cumque aspernatur eos eaque quasi voluptatem. Vel nam numquam quos quod sit deleniti delectus atque.\n\nQui eum reiciendis aut cupiditate aperiam nemo nihil delectus. Quas officiis ipsam est vero tempora. Sed illo aut quaerat consectetur ad iusto culpa.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 12,
+      "uuid": "62154537-ce5d-4707-87e0-0282dd316eff",
+      "grade_id": "663",
+      "section_id": "6",
+      "title": "Eaque in dolores dicta itaque.",
+      "description": "Voluptatibus nesciunt labore minus perferendis. Est voluptas quo est exercitationem. Quibusdam dolorem occaecati quia sit. Quae et eum quia eos eum nemo molestias. Id id quia tempore rerum officiis recusandae qui.\n\nAutem aspernatur aliquam aliquid eveniet aut qui. Aut dicta ut molestiae sapiente fugit. Asperiores velit qui neque libero. Exercitationem consequatur nihil laudantium dolores.",
+      "price": 329.49,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 170,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-3.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-21",
+        "end_date": "2025-11-08",
+        "start_time": "23:13:17",
+        "end_time": "13:17:07",
+        "total_days": 2
+      },
+      "zoom": {
+        "meeting_id": null,
+        "join_url": "http://weissnat.info/voluptatem-rerum-ut-neque-repellat-omnis-dolores-at",
+        "host_url": null,
+        "is_zoom_created": false
+      },
+      "status": "cancelled",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": false
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 1
+      },
+      "instructor_id": 112,
+      "materials": [],
+      "created_at": "2024-12-11T14:52:18.000000Z",
+      "updated_at": "2025-08-15T00:38:16.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": "english",
+      "what_will_you_learn": null,
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 1,
+        "attendance_count": null,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 13,
+      "uuid": "a2ed67ad-b2de-410c-88d6-29eebd476a22",
+      "grade_id": "800",
+      "section_id": "6",
+      "title": "Deleniti ea labore iste.",
+      "description": "Voluptates omnis nihil consequatur aliquid unde explicabo omnis. Et cupiditate minima qui. Voluptatibus deleniti voluptatem quaerat ut repellat.\n\nNihil unde culpa est esse et non. Qui qui voluptatem asperiores. Tempora molestias et qui sed.",
+      "price": 976.03,
+      "currency": "SAR",
+      "type": "عن بعد",
+      "duration": 109,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-2.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-27",
+        "end_date": "2025-11-09",
+        "start_time": "18:20:34",
+        "end_time": "02:18:59",
+        "total_days": 48
+      },
+      "zoom": {
+        "meeting_id": "7867059019263",
+        "join_url": null,
+        "host_url": "http://schuppe.com/",
+        "is_zoom_created": false
+      },
+      "status": "cancelled",
+      "progress": {
+        "has_started": true,
+        "has_ended": false,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 6
+      },
+      "instructor_id": 113,
+      "materials": [],
+      "created_at": "2025-05-13T08:19:44.000000Z",
+      "updated_at": "2025-08-30T02:35:41.000000Z",
+      "deleted_at": null,
+      "level": "Intermediate",
+      "lesson_rate": null,
+      "language": "english",
+      "what_will_you_learn": "Aut fugit aliquam dolor et laborum. Sit non tempore enim autem est et. Impedit qui dolorum debitis.\n\nAssumenda non minima est quaerat qui. Et quibusdam minima possimus dignissimos voluptate dolores. Sint nulla dolor veritatis qui. Reiciendis voluptas eius nemo inventore. Quia et facilis quia sunt ipsum reprehenderit.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 14,
+      "uuid": "dd228fe9-cf9f-48d1-993c-9333566b9388",
+      "grade_id": "295",
+      "section_id": "2",
+      "title": "Eos voluptate numquam et nisi.",
+      "description": "Qui et placeat aliquam aliquam alias. Quo beatae at qui ullam. Sit illo accusamus qui et itaque. Esse ratione illum voluptatibus animi voluptas vel.\n\nDucimus est natus rerum molestiae. Sint aperiam assumenda nobis omnis mollitia quidem perferendis. A nobis omnis repudiandae velit magni est.",
+      "price": 260.33,
+      "currency": "SAR",
+      "type": "عن بعد",
+      "duration": 102,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-4.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-11-09",
+        "end_date": "2025-11-27",
+        "start_time": "07:19:21",
+        "end_time": "03:15:19",
+        "total_days": 168
+      },
+      "zoom": {
+        "meeting_id": "0608273571774",
+        "join_url": "http://gaylord.com/",
+        "host_url": null,
+        "is_zoom_created": true
+      },
+      "status": "cancelled",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 15
+      },
+      "instructor_id": 114,
+      "materials": [],
+      "created_at": "2025-01-31T10:53:46.000000Z",
+      "updated_at": "2025-09-15T03:50:09.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": "arabic",
+      "what_will_you_learn": "Et omnis consequatur nostrum ea et aperiam. Quas esse ut quae molestiae maxime beatae quia. Voluptate omnis ea ullam. Accusamus optio ipsa accusamus velit nobis assumenda labore.\n\nDoloremque quo voluptatem alias commodi alias quae omnis. Necessitatibus qui qui nesciunt magnam sit eveniet reprehenderit. Amet velit blanditiis accusamus.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 0,
+        "attendance_count": 0,
+        "percentage": 0
+      }
+    },
+    {
+      "id": 15,
+      "uuid": "ef8f9018-c505-46be-9bcb-d84d56d48461",
+      "grade_id": "708",
+      "section_id": "5",
+      "title": null,
+      "description": "Esse et explicabo aspernatur. Harum voluptate accusantium dolorem sit ipsa voluptas animi culpa. Necessitatibus dicta magni harum autem vel eum similique.\n\nOccaecati cupiditate culpa in placeat qui. Cum reprehenderit rerum incidunt laborum asperiores illo vitae itaque. Qui aut fugiat non animi blanditiis iusto.",
+      "price": 217.88,
+      "currency": "SAR",
+      "type": "حضورى",
+      "duration": 78,
+      "image": "https://dawrah.remah.tech/storage/eduon/assets/img/course-img/course-img-3.jpg",
+      "certificate_template": null,
+      "schedule": {
+        "start_date": "2025-10-19",
+        "end_date": "2025-11-08",
+        "start_time": "14:33:10",
+        "end_time": "05:57:15",
+        "total_days": 232
+      },
+      "zoom": {
+        "meeting_id": "1665510070466",
+        "join_url": null,
+        "host_url": "http://jacobs.info/possimus-qui-ea-dolor-odit.html",
+        "is_zoom_created": false
+      },
+      "status": "active",
+      "progress": {
+        "has_started": true,
+        "has_ended": true,
+        "is_published": true
+      },
+      "certification": {
+        "requires_certificate": false,
+        "etemad_approval_number": 3
+      },
+      "instructor_id": 115,
+      "materials": [],
+      "created_at": "2025-01-24T12:48:30.000000Z",
+      "updated_at": "2025-04-08T12:18:46.000000Z",
+      "deleted_at": null,
+      "level": "Beginner",
+      "lesson_rate": null,
+      "language": null,
+      "what_will_you_learn": "Aut ut sit doloremque eum nihil est. Quas commodi qui quasi vel ex suscipit impedit.\n\nExplicabo ut ab enim. Doloremque ullam recusandae molestiae magni omnis quasi. Laboriosam esse voluptatem rem sed ullam autem.",
+      "is_fav": false,
+      "complete_report": {
+        "total_lecture": 1,
+        "attendance_count": null,
+        "percentage": 0
+      }
+    }
+  ],
+  "meta": {
+    "current_page": [
+      1,
+      1
+    ],
+    "per_page": [
+      15,
+      15
+    ],
+    "total": [
+      120,
+      120
+    ],
+    "last_page": [
+      8,
+      8
+    ],
+    "from": [
+      1,
+      1
+    ],
+    "to": [
+      15,
+      15
+    ],
+    "total_courses": 120,
+    "links": [
+      {
+        "url": null,
+        "label": "&amp;laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=2",
+        "label": "2",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=3",
+        "label": "3",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=4",
+        "label": "4",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=5",
+        "label": "5",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=6",
+        "label": "6",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=7",
+        "label": "7",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=8",
+        "label": "8",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/lessons?page=2",
+        "label": "Next &amp;raquo;",
+        "active": false
+      }
+    ],
+    "path": "https://dawrah.remah.tech/api/en/v1/lessons"
+  },
+  "links": {
+    "first": [
+      "https://dawrah.remah.tech/api/en/v1/lessons?page=1",
+      "https://dawrah.remah.tech/api/en/v1/lessons?page=1"
+    ],
+    "last": [
+      "https://dawrah.remah.tech/api/en/v1/lessons?page=8",
+      "https://dawrah.remah.tech/api/en/v1/lessons?page=8"
+    ],
+    "prev": [
+      null,
+      null
+    ],
+    "next": [
+      "https://dawrah.remah.tech/api/en/v1/lessons?page=2",
+      "https://dawrah.remah.tech/api/en/v1/lessons?page=2"
+    ]
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">subscriped course</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/subscriptions</code>
+            </div>
+            <pre class="json">{
+  "data": [
+    {
+      "id": 5001,
+      "user_id": 221,
+      "lesson_id": 9,
+      "from_date": null,
+      "to_date": null,
+      "payment_date": "2025-11-10",
+      "status": 0,
+      "payment_method": "creditcard",
+      "currency": {
+        "code": "SAR",
+        "name": "SAR"
+      },
+      "total_price": 33,
+      "tracking_info": {
+        "track_id": null,
+        "bank_order_no": null
+      },
+      "bank_response": null,
+      "transaction_date": null,
+      "bank_details": {
+        "name": null,
+        "amount": 0
+      },
+      "created_at": "2025-11-10T18:02:41.000000Z",
+      "updated_at": "2025-11-10T18:02:41.000000Z"
+    }
+  ],
+  "meta": {
+    "total": [
+      1,
+      1
+    ],
+    "count": 1,
+    "per_page": [
+      15,
+      15
+    ],
+    "current_page": [
+      1,
+      1
+    ],
+    "total_pages": 1,
+    "from": 1,
+    "last_page": 1,
+    "links": [
+      {
+        "url": null,
+        "label": "&amp;laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/subscriptions?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": null,
+        "label": "Next &amp;raquo;",
+        "active": false
+      }
+    ],
+    "path": "https://dawrah.remah.tech/api/en/v1/subscriptions",
+    "to": 1
+  },
+  "links": {
+    "first": [
+      "https://dawrah.remah.tech/api/en/v1/subscriptions?page=1",
+      "https://dawrah.remah.tech/api/en/v1/subscriptions?page=1"
+    ],
+    "last": [
+      "https://dawrah.remah.tech/api/en/v1/subscriptions?page=1",
+      "https://dawrah.remah.tech/api/en/v1/subscriptions?page=1"
+    ],
+    "prev": [
+      null,
+      null
+    ],
+    "next": [
+      null,
+      null
+    ]
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">get lectures</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/lessons/9/lectures</code>
+            </div>
+            <pre class="json">{
+  "data": [
+    {
+      "id": 15,
+      "title": "Quidem in perferendis.",
+      "description": "Quidem occaecati consequatur nihil rerum. Illum repudiandae est corporis architecto vero. Sunt veniam eos enim dolores voluptatum ut. Possimus fugit odio hic dolore.\n\nDolores saepe facilis voluptatem quae. Possimus odit molestias quod numquam vel impedit accusantium rem. Similique facilis animi tempore aspernatur natus. Veritatis incidunt corporis et ipsum aut dolorem eius soluta.\n\nExercitationem eos fuga labore nihil exercitationem omnis nulla. Accusamus veniam et esse. Qui placeat saepe nisi dignissimos voluptas tempore repellendus. Sint consequatur voluptatem aliquid ut occaecati harum. Et doloribus aliquam aut.",
+      "url": null,
+      "lesson_id": 9,
+      "created_at": "2025-01-22T00:13:51.000000Z",
+      "updated_at": "2025-09-01T01:46:59.000000Z"
+    }
+  ]
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">join lecture</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/lecture/zoom-meeting/1</code>
+            </div>
+            <pre class="json">{
+  "error": "Unauthenticated."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">index and search</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/grades</code>
+            </div>
+            <pre class="json">{
+  "data": [
+    {
+      "id": 2,
+      "uuid": "2f980d74-9444-4e53-bca4-b4fd15c81445",
+      "grade_name": "Elementary (English)",
+      "desc": "Aut id sequi at ut blanditiis sit. Omnis repellendus quidem quod necessitatibus ducimus sapiente est. Quibusdam eos neque id quia consequatur aut. Velit dicta nihil eum officiis debitis fuga. Debitis voluptatem ut saepe necessitatibus dolorum.\n\nMagni aperiam provident deserunt ut dolores corrupti natus. Sequi non sit dolor officia. Ea minima non consequatur necessitatibus dolorem accusantium voluptas.",
+      "image": "https://via.placeholder.com/400x300.png/00ee77?text=education+grade+in",
+      "home_image": "https://via.placeholder.com/800x400.png/00ddee?text=education+grade+home+porro",
+      "status": "pending",
+      "created_at": "2025-03-10T07:28:10.000000Z",
+      "updated_at": "2025-09-01T22:55:23.000000Z"
+    },
+    {
+      "id": 9,
+      "uuid": "2515a01d-0912-4b1e-a10d-878e67143434",
+      "grade_name": "Elementary (English)",
+      "desc": "Corporis repellat ratione dolore velit quae quod modi. Ipsum praesentium et ipsa molestias. Velit est alias saepe et voluptate. Vel expedita et vitae autem quas aliquam quo.\n\nAsperiores tempore blanditiis ipsa sed et voluptas et. Enim placeat provident consequatur enim. Consequatur ut qui voluptatem quaerat nemo dolore.",
+      "image": "https://via.placeholder.com/400x300.png/009966?text=education+grade+est",
+      "home_image": "https://via.placeholder.com/800x400.png/004499?text=education+grade+home+rerum",
+      "status": "inactive",
+      "created_at": "2025-08-05T14:59:15.000000Z",
+      "updated_at": "2025-03-28T14:49:52.000000Z"
+    },
+    {
+      "id": 70,
+      "uuid": "77b834fb-12ad-459a-965e-f00ae2e7ad84",
+      "grade_name": "Elementary (English)",
+      "desc": "Et doloremque qui et ea. Odit veritatis ut debitis ducimus ad deserunt nobis. Facilis ullam voluptatem sint molestias quam modi aperiam.\n\nVero similique sequi eveniet reiciendis. Quia est pariatur id.",
+      "image": "https://via.placeholder.com/400x300.png/00ff99?text=education+grade+vel",
+      "home_image": "https://via.placeholder.com/800x400.png/00ff55?text=education+grade+home+qui",
+      "status": "pending",
+      "created_at": "2025-09-08T12:34:55.000000Z",
+      "updated_at": "2025-03-17T11:17:57.000000Z"
+    },
+    {
+      "id": 85,
+      "uuid": "09940458-f62a-4da1-bb32-cd76cadda9f4",
+      "grade_name": "Elementary (English)",
+      "desc": "Consequatur nemo quam consequatur aspernatur nulla. Et et temporibus a et eos. Cumque placeat voluptatem sequi minus laboriosam.\n\nMolestiae voluptatem a est temporibus. At fugiat ratione necessitatibus perspiciatis fugiat. Doloribus voluptas autem pariatur eveniet exercitationem recusandae autem.",
+      "image": "https://via.placeholder.com/400x300.png/0088cc?text=education+grade+rerum",
+      "home_image": "https://via.placeholder.com/800x400.png/00cc66?text=education+grade+home+quibusdam",
+      "status": "pending",
+      "created_at": "2025-01-12T08:06:26.000000Z",
+      "updated_at": "2025-08-15T21:47:33.000000Z"
+    },
+    {
+      "id": 90,
+      "uuid": "6f3eb410-b704-4f1d-b2b1-0690b9a19b4a",
+      "grade_name": "Elementary (English)",
+      "desc": "Omnis enim voluptatem id deleniti provident laudantium. Doloribus eaque non saepe. Qui est fugiat et voluptas aliquam aut. Quisquam et ducimus et qui dolor itaque et.\n\nPlaceat minima quos eos molestiae. Inventore ad dolores error et vero. Ipsum velit minus rerum a accusamus. Illum iusto non incidunt nam sequi.",
+      "image": "https://via.placeholder.com/400x300.png/00ee55?text=education+grade+beatae",
+      "home_image": "https://via.placeholder.com/800x400.png/0055ee?text=education+grade+home+illum",
+      "status": "pending",
+      "created_at": "2024-12-25T17:47:58.000000Z",
+      "updated_at": "2025-07-29T15:32:02.000000Z"
+    },
+    {
+      "id": 142,
+      "uuid": "ace2416a-c953-431f-b72a-04feebb9c2bd",
+      "grade_name": "Elementary (English)",
+      "desc": "Quasi excepturi perspiciatis et incidunt. Temporibus repellat id autem qui. Ab culpa recusandae voluptas illum sed perspiciatis consequatur. Unde autem quasi ex magnam.\n\nDeserunt dolor sit pariatur impedit expedita magni officiis. At laudantium saepe eum et in debitis culpa molestias. Quidem voluptatibus placeat doloremque consequatur itaque rem.",
+      "image": "https://via.placeholder.com/400x300.png/008844?text=education+grade+sit",
+      "home_image": "https://via.placeholder.com/800x400.png/00ddff?text=education+grade+home+sunt",
+      "status": "inactive",
+      "created_at": "2025-10-28T03:01:56.000000Z",
+      "updated_at": "2025-07-11T03:30:45.000000Z"
+    },
+    {
+      "id": 164,
+      "uuid": "2bba9749-9632-4628-bc7f-a3ad4925a8ea",
+      "grade_name": "Elementary (English)",
+      "desc": "Et qui aut sunt autem voluptate et ex. Hic repellendus magnam eos assumenda.\n\nQui sit maxime tempore earum aut numquam. Nesciunt eligendi quod provident id alias cupiditate. Cum vel odit sint enim qui. Aliquam dicta veritatis quo sit soluta quis qui.",
+      "image": "https://via.placeholder.com/400x300.png/0022ff?text=education+grade+ducimus",
+      "home_image": "https://via.placeholder.com/800x400.png/000044?text=education+grade+home+ut",
+      "status": "active",
+      "created_at": "2025-05-18T09:01:28.000000Z",
+      "updated_at": "2025-04-27T01:31:18.000000Z"
+    },
+    {
+      "id": 240,
+      "uuid": "30dd853e-4e5d-4aa1-a46e-c8cd8a894a95",
+      "grade_name": "Elementary (English)",
+      "desc": "Tenetur sequi necessitatibus tenetur nulla id ea. Aut delectus et perferendis repudiandae recusandae. Possimus ex quisquam tempore.\n\nEum blanditiis dicta aliquam qui sed ipsa facere. Quibusdam qui voluptates perferendis sit quia. Libero sed qui ducimus adipisci saepe magni voluptate totam. Ipsam voluptate molestiae voluptatum ipsa dolorem natus et nisi.",
+      "image": "https://via.placeholder.com/400x300.png/004400?text=education+grade+nesciunt",
+      "home_image": "https://via.placeholder.com/800x400.png/00cc99?text=education+grade+home+esse",
+      "status": "active",
+      "created_at": "2025-07-29T09:46:39.000000Z",
+      "updated_at": "2025-02-03T22:48:34.000000Z"
+    },
+    {
+      "id": 285,
+      "uuid": "367a5325-5dd2-4388-b005-39057bf61261",
+      "grade_name": "Elementary (English)",
+      "desc": "Iste ipsam sit quo et nostrum quo. Corporis eius consequuntur mollitia nihil ipsum pariatur quidem.\n\nEt qui eligendi aut rerum cumque iure omnis. Dolores voluptates autem facilis. Enim id omnis iste dolorem at.",
+      "image": "https://via.placeholder.com/400x300.png/00ddee?text=education+grade+esse",
+      "home_image": "https://via.placeholder.com/800x400.png/0099bb?text=education+grade+home+velit",
+      "status": "pending",
+      "created_at": "2025-05-30T04:17:36.000000Z",
+      "updated_at": "2025-09-13T11:08:19.000000Z"
+    },
+    {
+      "id": 289,
+      "uuid": "06301cdd-acaa-43c9-8d53-b5dd2002eab2",
+      "grade_name": "Elementary (English)",
+      "desc": "Autem aut qui necessitatibus esse et doloribus. Corrupti quis dolorum et. Aut aliquid aliquam ut in aut. Inventore corporis explicabo architecto error impedit ea et.\n\nConsequatur qui veritatis et delectus in quae voluptatem. Quis ea voluptas est molestias quidem dolorem aut. Ut voluptatem ipsam odio veritatis dolore alias. Dicta expedita exercitationem placeat et blanditiis delectus et.",
+      "image": "https://via.placeholder.com/400x300.png/0077dd?text=education+grade+facilis",
+      "home_image": "https://via.placeholder.com/800x400.png/003388?text=education+grade+home+maxime",
+      "status": "inactive",
+      "created_at": "2025-09-07T08:44:33.000000Z",
+      "updated_at": "2025-02-09T03:03:36.000000Z"
+    },
+    {
+      "id": 316,
+      "uuid": "b64564af-185c-4aaa-bd4a-b631611b985e",
+      "grade_name": "Elementary (English)",
+      "desc": "Ullam velit quia et eos temporibus voluptas. Ducimus placeat nemo et quia dolorem et porro. Nihil ut vitae fugit. Autem porro atque magnam sed repellat perferendis dolore.\n\nNesciunt esse vel et labore fuga asperiores. Eum harum dolorem quo cumque voluptatibus alias.",
+      "image": "https://via.placeholder.com/400x300.png/000022?text=education+grade+qui",
+      "home_image": "https://via.placeholder.com/800x400.png/0033ee?text=education+grade+home+rerum",
+      "status": "pending",
+      "created_at": "2025-06-22T14:54:48.000000Z",
+      "updated_at": "2024-12-18T05:07:50.000000Z"
+    },
+    {
+      "id": 359,
+      "uuid": "ecf68f89-3fed-4f97-874c-886439d760d1",
+      "grade_name": "Elementary (English)",
+      "desc": "Exercitationem voluptas aut debitis temporibus. Expedita deleniti earum quod sit qui. Similique sunt officia repudiandae temporibus maiores nam.\n\nOccaecati nobis beatae quas rerum modi quia adipisci nostrum. Dicta repellendus quisquam sed velit. Et necessitatibus accusantium dolor sed qui exercitationem.",
+      "image": "https://via.placeholder.com/400x300.png/001133?text=education+grade+quaerat",
+      "home_image": "https://via.placeholder.com/800x400.png/00cc11?text=education+grade+home+est",
+      "status": "inactive",
+      "created_at": "2025-08-20T23:03:48.000000Z",
+      "updated_at": "2025-10-20T22:09:10.000000Z"
+    },
+    {
+      "id": 368,
+      "uuid": "4dc9bc9a-035e-4bf2-807d-fe9fc847835c",
+      "grade_name": "Elementary (English)",
+      "desc": "Temporibus ut et modi voluptatibus odit. Voluptatem doloremque nihil porro beatae quod. Repudiandae voluptatibus minus ut cumque omnis reiciendis. Iure nihil voluptas velit labore delectus quos exercitationem eum.\n\nDolor nulla a autem et. Tempora illo iusto qui provident. Deserunt enim blanditiis fugiat modi aspernatur eveniet esse. Ad et laborum aspernatur quas ipsam est.",
+      "image": "https://via.placeholder.com/400x300.png/008800?text=education+grade+doloremque",
+      "home_image": "https://via.placeholder.com/800x400.png/004488?text=education+grade+home+blanditiis",
+      "status": "inactive",
+      "created_at": "2025-07-24T09:35:42.000000Z",
+      "updated_at": "2025-07-02T11:53:41.000000Z"
+    },
+    {
+      "id": 481,
+      "uuid": "b74004f6-6585-41c3-9e35-01273f35191d",
+      "grade_name": "Elementary (English)",
+      "desc": "Laboriosam et excepturi repudiandae dolores et nihil aperiam. Quos nihil a autem ut dolores nobis.\n\nBlanditiis dolores nobis facilis illum. Rerum enim distinctio magni laudantium et et. Eveniet porro perspiciatis quae aut aut et quidem. Dignissimos optio necessitatibus dolores non temporibus. Quam velit eum nobis autem tempore sint enim.",
+      "image": "https://via.placeholder.com/400x300.png/00aa00?text=education+grade+aut",
+      "home_image": "https://via.placeholder.com/800x400.png/0011ff?text=education+grade+home+distinctio",
+      "status": "active",
+      "created_at": "2024-12-31T23:29:13.000000Z",
+      "updated_at": "2025-08-16T19:18:18.000000Z"
+    },
+    {
+      "id": 502,
+      "uuid": "8636cf36-58c6-46c6-a1e3-0e701d3e9528",
+      "grade_name": "Elementary (English)",
+      "desc": "Modi labore atque dolores fuga enim alias. Quaerat aut aspernatur voluptas non. Harum quo laborum corrupti veniam necessitatibus saepe.\n\nPlaceat maxime cupiditate vitae eum. Quia sint est dolor fuga possimus molestiae ut possimus. Consequatur ea ullam voluptas numquam libero ipsam eaque.",
+      "image": "https://via.placeholder.com/400x300.png/00ee88?text=education+grade+sed",
+      "home_image": "https://via.placeholder.com/800x400.png/00ffcc?text=education+grade+home+sit",
+      "status": "inactive",
+      "created_at": "2025-10-22T00:56:05.000000Z",
+      "updated_at": "2024-11-22T01:10:38.000000Z"
+    }
+  ],
+  "links": {
+    "self": "https://dawrah.remah.tech/api/v1/grades"
+  },
+  "meta": {
+    "total": 25,
+    "count": 15,
+    "per_page": 15,
+    "current_page": 1,
+    "total_pages": 2
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">index and search</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/sections</code>
+            </div>
+            <pre class="json">{
+  "data": [
+    {
+      "id": 1,
+      "uuid": "84e450bc-d98c-4aee-be5f-1ad75a7148fb",
+      "grade_id": "90",
+      "sect_name": "Primary Section",
+      "status": "pending",
+      "status_text": "Unknown",
+      "grade_name": null,
+      "materials": [],
+      "materials_with_media": [],
+      "materials_count": 0,
+      "created_at": "2025-09-09T04:44:56.000000Z",
+      "updated_at": "2025-08-18T22:49:51.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 7,
+      "uuid": "8836fb14-5cec-4486-a8d4-d8f21104c8b6",
+      "grade_id": "538",
+      "sect_name": "8 (English)",
+      "status": "inactive",
+      "status_text": "Unknown",
+      "grade_name": null,
+      "materials": [],
+      "materials_with_media": [],
+      "materials_count": 0,
+      "created_at": "2025-05-06T15:16:19.000000Z",
+      "updated_at": "2024-11-25T07:54:19.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 2,
+      "uuid": "1e3b54b0-5efb-40e2-8822-ebfc5e760f3a",
+      "grade_id": "538",
+      "sect_name": "Elementary Section",
+      "status": "inactive",
+      "status_text": "Unknown",
+      "grade_name": null,
+      "materials": [],
+      "materials_with_media": [],
+      "materials_count": 0,
+      "created_at": "2025-08-24T03:34:48.000000Z",
+      "updated_at": "2025-04-03T06:07:43.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 3,
+      "uuid": "e016f2f0-0031-4b4e-a958-057fb72002ef",
+      "grade_id": "968",
+      "sect_name": "High School Section",
+      "status": "active",
+      "status_text": "Unknown",
+      "grade_name": null,
+      "materials": [],
+      "materials_with_media": [],
+      "materials_count": 0,
+      "created_at": "2025-04-26T00:31:44.000000Z",
+      "updated_at": "2025-02-17T20:17:40.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 4,
+      "uuid": "7c6a5aae-e6f2-4b19-82a6-a78bee1939ea",
+      "grade_id": "968",
+      "sect_name": "Science Stream",
+      "status": "active",
+      "status_text": "Unknown",
+      "grade_name": null,
+      "materials": [],
+      "materials_with_media": [],
+      "materials_count": 0,
+      "created_at": "2025-03-02T15:53:09.000000Z",
+      "updated_at": "2025-03-08T21:02:09.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 5,
+      "uuid": "b3b640b6-ddd3-456f-83ec-1bd9051b85ff",
+      "grade_id": "968",
+      "sect_name": "Arts Stream",
+      "status": "pending",
+      "status_text": "Unknown",
+      "grade_name": null,
+      "materials": [],
+      "materials_with_media": [],
+      "materials_count": 0,
+      "created_at": "2025-01-25T04:19:51.000000Z",
+      "updated_at": "2025-06-16T16:44:56.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 6,
+      "uuid": "4ba628bc-ec60-494d-a94a-ab9e0204ba94",
+      "grade_id": "90",
+      "sect_name": "4 (English)",
+      "status": "active",
+      "status_text": "Unknown",
+      "grade_name": null,
+      "materials": [],
+      "materials_with_media": [],
+      "materials_count": 0,
+      "created_at": "2025-10-01T07:13:19.000000Z",
+      "updated_at": "2025-03-10T18:56:45.000000Z",
+      "deleted_at": null
+    }
+  ],
+  "meta": {
+    "current_page": [
+      1,
+      1
+    ],
+    "per_page": [
+      15,
+      15
+    ],
+    "total": [
+      7,
+      7
+    ],
+    "last_page": [
+      1,
+      1
+    ],
+    "from": [
+      1,
+      1
+    ],
+    "to": [
+      7,
+      7
+    ],
+    "links": [
+      {
+        "url": null,
+        "label": "&amp;laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/sections?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": null,
+        "label": "Next &amp;raquo;",
+        "active": false
+      }
+    ],
+    "path": "https://dawrah.remah.tech/api/en/v1/sections"
+  },
+  "links": {
+    "first": [
+      "https://dawrah.remah.tech/api/en/v1/sections?page=1",
+      "https://dawrah.remah.tech/api/en/v1/sections?page=1"
+    ],
+    "last": [
+      "https://dawrah.remah.tech/api/en/v1/sections?page=1",
+      "https://dawrah.remah.tech/api/en/v1/sections?page=1"
+    ],
+    "prev": [
+      null,
+      null
+    ],
+    "next": [
+      null,
+      null
+    ]
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">course sections</span>
+              <span class="badge badge error">500 Internal Server Error</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/sections/1</code>
+            </div>
+            
+          </div><div class="card">
+            <div class="row">
+              <span class="title">join lecture</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/lecture/zoom-meeting/%7B%7Bmeeting_id%7D%7D</code>
+            </div>
+            <pre class="json">{
+  "error": "Unauthenticated."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">search course by section name</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/courses/by/sections</code>
+            </div>
+            <pre class="json">{
+  "data": [],
+  "meta": {
+    "current_page": [
+      1,
+      1
+    ],
+    "per_page": [
+      10,
+      10
+    ],
+    "total": [
+      0,
+      0
+    ],
+    "last_page": [
+      1,
+      1
+    ],
+    "from": [
+      null,
+      null
+    ],
+    "to": [
+      null,
+      null
+    ],
+    "total_courses": 0,
+    "links": [
+      {
+        "url": null,
+        "label": "&amp;laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "https://dawrah.remah.tech/api/en/v1/courses/by/sections?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": null,
+        "label": "Next &amp;raquo;",
+        "active": false
+      }
+    ],
+    "path": "https://dawrah.remah.tech/api/en/v1/courses/by/sections"
+  },
+  "links": {
+    "first": [
+      "https://dawrah.remah.tech/api/en/v1/courses/by/sections?page=1",
+      "https://dawrah.remah.tech/api/en/v1/courses/by/sections?page=1"
+    ],
+    "last": [
+      "https://dawrah.remah.tech/api/en/v1/courses/by/sections?page=1",
+      "https://dawrah.remah.tech/api/en/v1/courses/by/sections?page=1"
+    ],
+    "prev": [
+      null,
+      null
+    ],
+    "next": [
+      null,
+      null
+    ]
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">Register</span>
+              <span class="badge badge warn">422 Unprocessable Entity</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/register/student</code>
+            </div>
+            <pre class="json">{
+  "status": 0,
+  "message": "Validation failed",
+  "errors": {
+    "mobile": [
+      "The mobile has already been taken."
+    ]
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">Login</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/login/student</code>
+            </div>
+            <pre class="json">{
+  "status": 1,
+  "message": "Login successful",
+  "data": {
+    "user": {
+      "id": 221,
+      "name": "ahmed farghly",
+      "username": "ahmedgits2001",
+      "email": "ahmedgits2002@gmail.com",
+      "job": null,
+      "mobile": "01228242017",
+      "role_id": 7,
+      "country_id": null,
+      "city_id": null,
+      "facebook_url": null,
+      "linkedin_url": null,
+      "instagram_url": null,
+      "profile_photo_url": "https://dawrah.remah.tech/storage/http://localhost:8000/assets/logo/profile.png",
+      "email_verified_at": "2025-11-10T18:29:54.000000Z",
+      "last_seen": null,
+      "is_online": false,
+      "created_at": "2025-11-10T17:41:48.000000Z",
+      "updated_at": "2025-11-10T18:29:54.000000Z",
+      "deleted_at": null
+    },
+    "token": "21|QnEsF10EvNNEKzIe1A11rl1BO2P8HKs2Eqm9IKG367c429f5",
+    "token_type": "Bearer"
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">get profile data</span>
+              <span class="badge badge warn">404 Not Found</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/profile/student/me</code>
+            </div>
+            <pre class="json">{
+  "status": 0,
+  "message": "Resource not found",
+  "error": "The requested resource could not be found"
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">update profile</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/profile/student/update</code>
+            </div>
+            <pre class="json">{
+  "status": 1,
+  "data": {
+    "id": 221,
+    "name": "ahmed farghly",
+    "username": "ahmedgits2001",
+    "email": "ahmedgits2002@gmail.com",
+    "job": null,
+    "mobile": "01228242017",
+    "role_id": 7,
+    "country_id": null,
+    "city_id": null,
+    "facebook_url": null,
+    "linkedin_url": null,
+    "instagram_url": null,
+    "profile_photo_url": "https://dawrah.remah.tech/storage/http://localhost:8000/assets/logo/profile.png",
+    "email_verified_at": "2025-11-10T18:29:54.000000Z",
+    "last_seen": null,
+    "is_online": false,
+    "created_at": "2025-11-10T17:41:48.000000Z",
+    "updated_at": "2025-11-10T18:29:54.000000Z",
+    "deleted_at": null
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">update password</span>
+              <span class="badge badge warn">404 Not Found</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/profile/student/update/password</code>
+            </div>
+            <pre class="json">{
+  "status": 0,
+  "message": "Resource not found",
+  "error": "The requested resource could not be found"
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">send otp</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/password/forgot</code>
+            </div>
+            <pre class="json">{
+  "message": "An OTP has been sent to your phone number."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">reset password</span>
+              <span class="badge badge warn">400 Bad Request</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/password/reset</code>
+            </div>
+            <pre class="json">{
+  "message": "Invalid or expired OTP."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">logout</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/profile/student/logout</code>
+            </div>
+            <pre class="json">{
+  "status": 1,
+  "message": "Logout successful"
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">verify otp</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/otp/verify</code>
+            </div>
+            <pre class="json">{
+  "message": "OTP verified successfully."
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">index</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/subscriptions/</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">store</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/subscriptions/</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">get with status</span>
+              <span class="badge badge warn">404 Not Found</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/subscriptions/invoice/status/1001</code>
+            </div>
+            <pre class="json">{
+  "status": 0,
+  "message": "Resource not found",
+  "error": "The requested resource could not be found"
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">change to paid</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">PATCH https://dawrah.remah.tech/api/en/v1/subscriptions/1001/mark-as-paid</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">change to faild</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">PATCH https://dawrah.remah.tech/api/en/v1/subscriptions/10/mark-as-failed</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">change to canceled</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">PATCH https://dawrah.remah.tech/api/en/v1/subscriptions/3/mark-as-canceled</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">change to refunded</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">PATCH https://dawrah.remah.tech/api/en/v1/subscriptions/3/mark-as-refunded</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">up comming lessons</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/lessons/soon</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">get invoice</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/subscriptions/get/invoice/1001</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">get All Invoice</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/subscriptions/get/all-invoice</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">faqs</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/content/faq</code>
+            </div>
+            <pre class="json">{
+  "success": true,
+  "data": [],
+  "meta": {
+    "total": 0,
+    "current_page": 1,
+    "per_page": 15,
+    "last_page": 1
+  }
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">published rails</span>
+              <span class="badge badge ok">200 OK</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/content/rails/published</code>
+            </div>
+            <pre class="json">{
+  "data": []
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">privacy</span>
+              <span class="badge badge error">500 Internal Server Error</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/content/privacy</code>
+            </div>
+            
+          </div><div class="card">
+            <div class="row">
+              <span class="title">about us</span>
+              <span class="badge badge error">500 Internal Server Error</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/content/about-us</code>
+            </div>
+            
+          </div><div class="card">
+            <div class="row">
+              <span class="title">get user notification</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/notifications/all</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">read notification</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/notifications/read/1</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">read all notification</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/notifications/read-all</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">unread all notification</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/notifications/unread</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">delete notification</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/notifications/delete/1</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">delete all</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/notifications/delete-all</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">add Rate</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/lesson-rating/rate</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">course Rate</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/lesson-rating/course/rate/%7B%7Bcourse_id%7D%7D</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">add favorite</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">POST https://dawrah.remah.tech/api/en/v1/favorite-lessons/mark/9</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">user favorite lessons</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">GET https://dawrah.remah.tech/api/en/v1/favorite-lessons/user-favorites</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div><div class="card">
+            <div class="row">
+              <span class="title">delete favorite lessons</span>
+              <span class="badge badge warn">401 Unauthorized</span>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <code class="url">DELETE https://dawrah.remah.tech/api/en/v1/favorite-lessons/remove/9</code>
+            </div>
+            <pre class="json">{
+  "message": "Unauthenticated.",
+  "status": 401
+}</pre>
+          </div>
+      </div>
+    </details>
+</main>
+<footer>© 2025 Dawrah QA Automation</footer>
+</body>
+</html>
